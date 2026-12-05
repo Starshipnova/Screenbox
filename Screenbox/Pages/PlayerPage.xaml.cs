@@ -498,7 +498,10 @@ public sealed partial class PlayerPage : Page
         ViewModel.HandleSeekKey(args.KeyboardAccelerator.Key, args.KeyboardAccelerator.Modifiers);
         args.Handled = true;
     }
-
+    private void ChapterKeyboardAccelerator_OnInvoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    {
+        args.Handled = ViewModel.HandleChapterKey(args.KeyboardAccelerator.Key, args.KeyboardAccelerator.Modifiers);
+    }
     private void FrameSteppingKeyboardAccelerator_OnInvoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
     {
         ViewModel.HandleFrameSteppingKey(args.KeyboardAccelerator.Key);
