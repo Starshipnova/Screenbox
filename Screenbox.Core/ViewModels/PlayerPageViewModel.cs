@@ -514,7 +514,27 @@ public sealed partial class PlayerPageViewModel : ObservableRecipient,
 
         Messenger.SendSeekWithStatus(TimeSpan.FromSeconds(delta));
     }
+    /// <summary>
+    /// Handles skipping to the previous or next chapter (Ctrl+Shift+Left/Right).
+    /// </summary>
+    /// <param name="key">The key that was pressed.</param>
+    /// <param name="modifiers">The modifier keys held during the key press.</param>
+    /// <returns><see langword="true"/> if a chapter skip was performed; otherwise, <see langword="false"/>.</returns>
+    public bool HandleChapterKey(VirtualKey key, VirtualKeyModifiers modifiers)
+    {
+        if (MediaPlayer is null || PlayerVisibility != PlayerVisibilityState.Visible)
+            return false;
 
+        if (modifiers != (VirtualKeyModifiers.Control | VirtualKeyModifiers.Shift))
+            return false;
+
+        return key switch
+        {
+            VirtualKey.Left => MediaPlayer.PreviousChapter(),
+            VirtualKey.Right => MediaPlayer.NextChapter(),
+            _ => false,
+        };
+    }
     /// <summary>
     /// Handles jumping to a specific playback position by percentage based on the specified key.
     /// </summary>
