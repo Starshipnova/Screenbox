@@ -147,6 +147,15 @@
                 Modifiers="Shift" />
             <KeyboardAccelerator Key="J" Invoked="SeekKeyboardAccelerator_OnInvoked" />
             <KeyboardAccelerator Key="L" Invoked="SeekKeyboardAccelerator_OnInvoked" />
+            <!--  Chapter skipping  -->
+            <KeyboardAccelerator
+                Key="Left"
+                Invoked="ChapterKeyboardAccelerator_OnInvoked"
+                Modifiers="Control,Shift" />
+            <KeyboardAccelerator
+                Key="Right"
+                Invoked="ChapterKeyboardAccelerator_OnInvoked"
+                Modifiers="Control,Shift" />
             <!--  Frame stepping  -->
             <KeyboardAccelerator Key="{x:Bind helpers:KeyboardAcceleratorHelper.OemPeriod}" Invoked="FrameSteppingKeyboardAccelerator_OnInvoked" />
             <KeyboardAccelerator Key="{x:Bind helpers:KeyboardAcceleratorHelper.OemComma}" Invoked="FrameSteppingKeyboardAccelerator_OnInvoked" />
